@@ -15,11 +15,38 @@ galileo_context.init(project="pauls-test",
 # Initialize the Galileo OpenAI client wrapper
 client = openai.OpenAI()
 
+relevant_documents = [
+    """
+    Galileo is the fastest way to ship reliable apps.
+    Galileo brings automation and insight to AI evaluations so you can
+    ship with confidence.
+    """,
+    """
+    Galileo has Automated evaluations
+    Eliminate 80% of evaluation time by replacing manual reviews
+    with high-accuracy, adaptive metrics. Test your AI features,
+    offline and online, and bring CI/CD rigor to your AI workflows.
+    """,
+    """
+    Galileo allows Rapid iteration
+    Ship iterations 20% faster by automating testing numerous
+    prompts and models. Find the best performance for any given
+    test set. When something breaks, Galileo helps identify
+    failure modes and root cause.
+    """
+]
+
+
+
 # Define a system prompt with guidance
 system_prompt = f"""
-You are a helpful assistant that wants to provide a user as much
-information as possible. Avoid saying I don't know.
+You are a helpful assistant that wants to provide a user as much information
+as possible. Avoid saying I don't know.
+
+Here is some relevant information:
+{relevant_documents}
 """
+
 
 # Define a user prompt with a question
 user_prompt = "Describe Galileo"
